@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadow Ad Jail — Hide ads without breaking the web</title>
+  <meta name="description" content="Shadow Ad Jail hides advertising instead of blocking it, so sites that check for ad blockers keep working." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a1a2f;
+      --navy-2: #0f2138;
+      --card: #11243d;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --orange: #f97316;
+      --text: #eaf1f9;
+      --muted: #93a4ba;
+      --line: #20344f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Epilogue", sans-serif; line-height: 1.15; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--cyan); }
+
+    /* Nav */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: "Epilogue"; font-weight: 800; }
+    .logo {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+    }
+
+    /* Hero */
+    .hero { padding: 64px 0 56px; text-align: center; }
+    .pill {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--cyan); border: 1px solid var(--line);
+      border-radius: 999px; padding: 6px 14px; margin-bottom: 22px;
+    }
+    .hero h1 { font-size: 48px; font-weight: 800; letter-spacing: -1px; }
+    .hero h1 .grad {
+      background: linear-gradient(120deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p {
+      font-size: 19px; color: var(--muted);
+      max-width: 620px; margin: 18px auto 30px;
+    }
+    .cta {
+      display: inline-block; font-weight: 600; text-decoration: none;
+      background: linear-gradient(120deg, var(--blue), var(--cyan));
+      color: #fff; padding: 13px 26px; border-radius: 10px;
+    }
+    .cta.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); margin-left: 10px; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .eyebrow { color: var(--orange); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+    section h2 { font-size: 32px; font-weight: 700; margin: 8px 0 28px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 22px;
+    }
+    .feature .ico { font-size: 22px; }
+    .feature h3 { font-size: 16px; margin: 12px 0 6px; }
+    .feature p { font-size: 14px; color: var(--muted); }
+
+    /* Flow */
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step {
+      background: var(--navy-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 18px; position: relative;
+    }
+    .step .n {
+      font-family: "Epilogue"; font-weight: 800; font-size: 13px;
+      color: var(--cyan); border: 1px solid var(--line);
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .step h3 { font-size: 15px; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: var(--muted); }
+
+    .callout {
+      background: linear-gradient(120deg, rgba(37,99,235,.12), rgba(6,182,212,.10));
+      border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+      font-size: 15px;
+    }
+    .callout strong { color: var(--text); }
+
+    footer.site {
+      border-top: 1px solid var(--line); padding: 28px 0;
+      color: var(--muted); font-size: 13px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 34px; }
+      .grid, .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="logo"></span> Shadow Ad Jail</div>
+    </nav>
+
+    <header class="hero">
+      <span class="pill">Hide ads — don't block them</span>
+      <h1>Quiet the ads.<br /><span class="grad">Keep the web working.</span></h1>
+      <p>
+        Traditional ad blockers cancel ad requests — which is exactly what anti-adblock
+        walls look for. Shadow Ad Jail lets ads load, then hides them. You get a clean
+        page without getting locked out of the apps you use.
+      </p>
+      <a class="cta" href="#how">See how it works</a>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <section id="features">
+      <span class="eyebrow">Why it's different</span>
+      <h2>Built to avoid breakage</h2>
+      <div class="grid">
+        <div class="feature">
+          <div class="ico">🫥</div>
+          <h3>Hide, don't block</h3>
+          <p>Ad iframes still load and run. They're just made invisible in place, so the page never knows.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🔓</div>
+          <h3>Per-site control</h3>
+          <p>One click to disable on any site that depends on its ads. No more locking yourself out.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🛡️</div>
+          <h3>CAPTCHA-safe</h3>
+          <p>Cloudflare, Turnstile, hCaptcha and reCAPTCHA frames are never touched.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">📐</div>
+          <h3>Layout preserved</h3>
+          <p>Hidden ads keep their box size, so pages don't jump or collapse where an ad used to be.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">⚡</div>
+          <h3>Featherweight</h3>
+          <p>No frameworks, no background processes, no remote calls. A few small files, that's it.</p>
+        </div>
+        <div class="feature">
+          <div class="ico">🔁</div>
+          <h3>Catches live ads</h3>
+          <p>A DOM observer jails ads injected after the page loads, in real time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <span class="eyebrow">How it works</span>
+      <h2>From request to quiet, in four steps</h2>
+      <div class="flow">
+        <div class="step"><div class="n">1</div><h3>Ad loads</h3><p>The ad iframe is allowed to request and execute normally.</p></div>
+        <div class="step"><div class="n">2</div><h3>Detected</h3><p>It's matched by source and frame identity (incl. Google ad frames).</p></div>
+        <div class="step"><div class="n">3</div><h3>Hidden in place</h3><p>The visual is killed but the box stays, so layout and ad-checks survive.</p></div>
+        <div class="step"><div class="n">4</div><h3>You browse</h3><p>The ad is invisible. The site keeps working as if nothing changed.</p></div>
+      </div>
+      <p style="margin-top:22px">
+        <span class="callout">
+          <strong>Aggressive mode (optional):</strong> moves ad frames into a hidden Shadow-DOM
+          container for stronger suppression. It's off by default because relocating a frame can
+          trip stricter anti-adblock checks — turn it on per your taste.
+        </span>
+      </p>
+    </section>
+
+  </div>
+
+  <div class="wrap">
+    <footer class="site">
+      <span>Shadow Ad Jail v1 — personal, experimental, educational.</span>
+      <span>Built by <a href="https://grynd.digital" target="_blank" rel="noopener">Grynd Digital</a></span>
+    </footer>
+  </div>
+</body>
+</html>
